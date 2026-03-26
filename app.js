@@ -9,6 +9,7 @@ const supplierRoutes = require("./routes/supplier");
 const stockRoutes = require("./routes/stock");
 const infoRoutes = require("./routes/Info");
 const taskRoutes = require("./routes/task");
+const emailRoutes = require('./routes/email');
 const app = express();
 
 // Middlewares globaux
@@ -28,4 +29,5 @@ app.use("/api/supplier", supplierRoutes);
 app.use("/api/info", infoRoutes);
 app.use("/api/stock", stockRoutes); // ← ici, après les middlewares
 app.use("/api/tasks", taskRoutes); // ← ici, après les middlewares
+app.use('/api', emailRoutes);
 module.exports = app;
